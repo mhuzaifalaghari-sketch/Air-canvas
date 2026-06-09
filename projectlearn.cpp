@@ -262,9 +262,6 @@ int main(int argc, char* argv[])
     label->setScaledContents(true);
     Layout->addWidget(label);//adding label to vertical layout so that it is adjustable 
 
-    // CHANGED: Spinner replaced with Loading Bar
-
-    // writing code for page 2 before loading bar so that we can switch pages as the loading bar ends 
     // as sequnces of coding for pages doesnt matter as they are in Qstack which only shows the page we want 
     QWidget* page2 = new QWidget(&window);
     page2->setStyleSheet("background-color: #000000");
@@ -302,7 +299,7 @@ int main(int argc, char* argv[])
         "    margin-top: 30px;"
         "}"
         "QPushButton:hover {"
-        "    border: 2px solid #9900ff;"      // ← Only border changes on hover
+        "    border: 2px solid #9900ff;"      //  Only border changes on hover
         "    color: #9900ff;"
         "}"
         "QPushButton:pressed {"
