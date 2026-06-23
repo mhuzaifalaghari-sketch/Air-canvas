@@ -299,7 +299,7 @@ int main(int argc, char* argv[])
         "    margin-top: 30px;"
         "}"
         "QPushButton:hover {"
-        "    border: 2px solid #9900ff;"      //  Only border changes on hover
+        "    border: 2px solid #9900ff;"      
         "    color: #9900ff;"
         "}"
         "QPushButton:pressed {"
@@ -566,16 +566,13 @@ int main(int argc, char* argv[])
         "    color: #ff00d9;"
         "}");
     signupcont->addWidget(SignupF);
-    //\projectsemester2.exe
-   // TitilePage2->setAlignment(Qt::AlignCenter);
+
     mainlayout->addWidget(TitilePage2);
     mainlayout->addWidget(inputPasswordfield);
     mainlayout->addWidget(inputUsernamefied);
     mainlayout->addWidget(signin);
     mainlayout->addWidget(signup);
 
-
-    //converting QT's string to normal std (c++) string beacause we cannot use QT's string with fstream file 
     QObject::connect(SignupF, &QPushButton::clicked, [=]() {// connecting with signup button so that it fecthes as the signup button is pressed
         // This runs when user clicks button
         QString passwordapp = password->text();
@@ -659,8 +656,8 @@ int main(int argc, char* argv[])
 
 
     QProgressBar* loadingBar = new QProgressBar(label);
-    loadingBar->setRange(0, 100);  // Normal mode (0% to 100%)
-    loadingBar->setValue(0);       // Start at 0%
+    loadingBar->setRange(0, 100);  
+    loadingBar->setValue(0);       
     loadingBar->setTextVisible(true);
     loadingBar->setFixedWidth(400);   // Wider for loading bar
     loadingBar->setFixedHeight(10);   // Thin bar height
@@ -679,17 +676,17 @@ int main(int argc, char* argv[])
     // Position at bottom center
     auto positionLoadingBar = [&]() {
         int x = (label->width()) - 25;  // Center horizontally
-        int y = label->height() + 50;        // 100px from bottom
+        int y = label->height() + 50;       
         loadingBar->move(x, y);
         };
 
     // Position initially
     positionLoadingBar();
 
-    // Show loading bar
+    
     loadingBar->show();
 
-    // Animate loading bar progress
+
     QTimer* progressTimer = new QTimer();
     int progress = 0;
 
@@ -705,7 +702,7 @@ int main(int argc, char* argv[])
 
         });
 
-    progressTimer->start(50);  // Update every 50ms (100% in 2.5 seconds)
+    progressTimer->start(50);  
 
 
     return app.exec();// runs untill you close the program
